@@ -1,0 +1,139 @@
+/* ========================================
+   rentals.css — Rentals Page Styles
+   ======================================== */
+
+/* ===== TOOLBAR ===== */
+.rentals-toolbar {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.rentals-toolbar .filter-select {
+    padding: 10px 36px 10px 14px;
+    background: var(--clr-surface2);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-sm);
+    color: var(--clr-text);
+    font-size: 0.9rem;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237b8099' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    transition: border var(--transition);
+}
+.rentals-toolbar .filter-select:focus { outline: none; border-color: var(--clr-accent); }
+.rentals-toolbar .search-input { flex: 1; min-width: 200px; max-width: 340px; }
+
+/* ===== RENTAL STAT CARDS ===== */
+.rental-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 36px;
+}
+.rental-stat-card {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    transition: all var(--transition);
+}
+.rental-stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.stat-num { display: block; font-family: var(--font-heading); font-size: 1.8rem; font-weight: 700; margin-bottom: 4px; }
+.stat-lbl { color: var(--clr-text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.8px; }
+
+.active-stat .stat-num { color: var(--clr-blue); }
+.active-stat { border-color: rgba(96,165,250,0.2); }
+.completed-stat .stat-num { color: var(--clr-green); }
+.completed-stat { border-color: rgba(52,211,153,0.2); }
+.cancelled-stat .stat-num { color: var(--clr-red); }
+.cancelled-stat { border-color: rgba(248,113,113,0.2); }
+.revenue-stat .stat-num { color: var(--clr-accent); }
+.revenue-stat { border-color: rgba(232,81,58,0.2); }
+
+/* ===== TABLE ===== */
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--clr-border);
+}
+
+.rentals-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--clr-surface);
+}
+.rentals-table thead {
+    background: var(--clr-surface2);
+}
+.rentals-table th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--clr-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    border-bottom: 1px solid var(--clr-border);
+    white-space: nowrap;
+}
+.rentals-table td {
+    padding: 14px 16px;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--clr-border);
+    white-space: nowrap;
+}
+.rentals-table tr:last-child td { border-bottom: none; }
+.rentals-table tbody tr {
+    transition: background var(--transition);
+}
+.rentals-table tbody tr:hover { background: var(--clr-surface2); }
+
+/* Status badges in table */
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.status-badge.active { background: rgba(96,165,250,0.12); color: var(--clr-blue); }
+.status-badge.completed { background: rgba(52,211,153,0.12); color: var(--clr-green); }
+.status-badge.cancelled { background: rgba(248,113,113,0.12); color: var(--clr-red); }
+
+/* Action buttons in table */
+.action-btns { display: flex; gap: 8px; }
+.btn-action {
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.btn-action.complete { background: rgba(52,211,153,0.12); color: var(--clr-green); }
+.btn-action.complete:hover { background: var(--clr-green); color: #000; }
+.btn-action.cancel { background: rgba(248,113,113,0.12); color: var(--clr-red); }
+.btn-action.cancel:hover { background: var(--clr-red); color: #fff; }
+.btn-action:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* Car name in table */
+.car-name-cell { font-weight: 600; }
+.customer-cell { color: var(--clr-text-muted); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .rental-stats { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+    .rental-stats { grid-template-columns: 1fr 1fr; }
+}

@@ -1,0 +1,395 @@
+/* ========================================
+   DriveElite — Global Styles
+   ======================================== */
+
+/* --- Variables --- */
+:root {
+    --clr-bg: #0f1117;
+    --clr-surface: #1a1d27;
+    --clr-surface2: #232735;
+    --clr-border: #2e3345;
+    --clr-text: #e2e4ea;
+    --clr-text-muted: #7b8099;
+    --clr-accent: #e8513a;
+    --clr-accent-hover: #ff6b52;
+    --clr-accent2: #f5a623;
+    --clr-green: #34d399;
+    --clr-blue: #60a5fa;
+    --clr-red: #f87171;
+
+    --font-heading: 'Georgia', serif;
+    --font-body: 'Segoe UI', system-ui, sans-serif;
+
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.25);
+    --shadow-hover: 0 8px 40px rgba(232,81,58,0.2);
+    --transition: 0.3s ease;
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-body);
+    background: var(--clr-bg);
+    color: var(--clr-text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+input, select, button { font-family: inherit; }
+
+/* --- Container --- */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* --- Section --- */
+.section { padding: 80px 0; }
+
+/* ========================================
+   NAVBAR
+   ======================================== */
+.navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(15,17,23,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--clr-border);
+    transition: background var(--transition);
+}
+
+.navbar .logo {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--clr-text);
+    letter-spacing: -0.5px;
+}
+.navbar .logo span { color: var(--clr-accent); }
+
+.nav-links { display: flex; gap: 8px; list-style: none; }
+.nav-links a {
+    padding: 8px 18px;
+    border-radius: var(--radius-sm);
+    color: var(--clr-text-muted);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: all var(--transition);
+}
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--clr-text);
+    background: var(--clr-surface2);
+}
+.nav-links a.active { color: var(--clr-accent); }
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all var(--transition);
+    text-align: center;
+}
+.btn-primary {
+    background: var(--clr-accent);
+    color: #fff;
+}
+.btn-primary:hover { background: var(--clr-accent-hover); transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+
+.btn-outline {
+    background: transparent;
+    color: var(--clr-text);
+    border: 1.5px solid var(--clr-border);
+}
+.btn-outline:hover { border-color: var(--clr-accent); color: var(--clr-accent); }
+
+.btn-sm { padding: 8px 16px; font-size: 0.82rem; }
+.btn-full { width: 100%; padding: 14px; font-size: 1rem; margin-top: 8px; }
+
+/* ========================================
+   PAGE HEADER (shared across sub-pages)
+   ======================================== */
+.page-header {
+    position: relative;
+    padding: 140px 0 70px;
+    background: linear-gradient(135deg, var(--clr-surface) 0%, var(--clr-bg) 100%);
+    border-bottom: 1px solid var(--clr-border);
+    overflow: hidden;
+}
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,81,58,0.12) 0%, transparent 70%);
+    pointer-events: none;
+}
+.page-header .container { position: relative; z-index: 1; }
+.page-header h1 {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+.page-header h1 span { color: var(--clr-accent); }
+.page-header p { color: var(--clr-text-muted); font-size: 1.05rem; }
+
+/* ========================================
+   SECTION HEADER
+   ======================================== */
+.section-header { text-align: center; margin-bottom: 50px; }
+.section-header h2 {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+.section-header h2 span { color: var(--clr-accent); }
+.section-header p { color: var(--clr-text-muted); }
+
+/* ========================================
+   CAR CARD (reusable)
+   ======================================== */
+.car-card {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+.car-card:hover {
+    border-color: var(--clr-accent);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+.car-card-img {
+    height: 180px;
+    background: var(--clr-surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+.car-card-img .car-emoji { font-size: 3.5rem; }
+.car-card-img .car-category-badge {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: rgba(15,17,23,0.8);
+    color: var(--clr-accent2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.car-card-img .car-status-badge {
+    position: absolute;
+    top: 12px; right: 12px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.car-status-badge.available { background: rgba(52,211,153,0.15); color: var(--clr-green); }
+.car-status-badge.rented { background: rgba(248,113,113,0.15); color: var(--clr-red); }
+.car-status-badge.maintenance { background: rgba(245,166,35,0.15); color: var(--clr-accent2); }
+
+.car-card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+.car-card-body h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.car-card-body .car-year { color: var(--clr-text-muted); font-size: 0.85rem; margin-bottom: 10px; }
+.car-card-body .car-desc { color: var(--clr-text-muted); font-size: 0.88rem; margin-bottom: 16px; flex: 1; }
+.car-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+}
+.car-price { font-size: 1.3rem; font-weight: 700; color: var(--clr-accent); }
+.car-price span { font-size: 0.8rem; color: var(--clr-text-muted); font-weight: 400; }
+
+/* ========================================
+   FORM INPUTS
+   ======================================== */
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 0.85rem; color: var(--clr-text-muted); margin-bottom: 6px; font-weight: 600; }
+.form-input {
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--clr-surface2);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-sm);
+    color: var(--clr-text);
+    font-size: 0.92rem;
+    transition: border var(--transition);
+}
+.form-input:focus { outline: none; border-color: var(--clr-accent); }
+.form-input::placeholder { color: var(--clr-text-muted); }
+
+select.form-input option { background: var(--clr-surface2); }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-msg { margin-top: 10px; font-size: 0.85rem; min-height: 1.2em; }
+.form-msg.error { color: var(--clr-red); }
+.form-msg.success { color: var(--clr-green); }
+
+/* ========================================
+   MODAL
+   ======================================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.2s ease;
+}
+.modal {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    padding: 36px;
+    width: 90%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: slideUp 0.3s ease;
+}
+.modal h2 { font-family: var(--font-heading); margin-bottom: 20px; font-size: 1.6rem; }
+.modal-close {
+    position: absolute;
+    top: 16px; right: 20px;
+    background: none; border: none;
+    color: var(--clr-text-muted);
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: color var(--transition);
+}
+.modal-close:hover { color: var(--clr-accent); }
+
+.modal-car-info {
+    background: var(--clr-surface2);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.modal-car-info .modal-car-emoji { font-size: 2rem; }
+.modal-car-info .modal-car-details h4 { margin-bottom: 2px; }
+.modal-car-info .modal-car-details span { color: var(--clr-text-muted); font-size: 0.85rem; }
+
+.cost-preview {
+    background: rgba(232,81,58,0.08);
+    border: 1px solid rgba(232,81,58,0.25);
+    border-radius: var(--radius-sm);
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+.cost-preview span { color: var(--clr-text-muted); font-size: 0.9rem; }
+.cost-preview strong { color: var(--clr-accent); font-size: 1.2rem; }
+
+/* ========================================
+   TOAST NOTIFICATION
+   ======================================== */
+.toast {
+    position: fixed;
+    bottom: 32px; right: 32px;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    color: var(--clr-text);
+    padding: 14px 24px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: var(--shadow);
+    transform: translateY(120px);
+    opacity: 0;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 3000;
+    max-width: 340px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.success { border-color: var(--clr-green); }
+.toast.error { border-color: var(--clr-red); }
+
+/* ========================================
+   FOOTER
+   ======================================== */
+.footer {
+    background: var(--clr-surface);
+    border-top: 1px solid var(--clr-border);
+    padding: 48px 0 24px;
+    margin-top: auto;
+}
+.footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--clr-border);
+}
+.footer-brand .logo { font-size: 1.4rem; margin-bottom: 12px; display: block; }
+.footer-brand p { color: var(--clr-text-muted); font-size: 0.88rem; line-height: 1.5; }
+.footer-links h4, .footer-contact h4 { color: var(--clr-text); font-size: 0.9rem; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 1px; }
+.footer-links a { display: block; color: var(--clr-text-muted); font-size: 0.88rem; margin-bottom: 8px; transition: color var(--transition); }
+.footer-links a:hover { color: var(--clr-accent); }
+.footer-contact p { color: var(--clr-text-muted); font-size: 0.88rem; margin-bottom: 6px; }
+.footer-bottom { padding-top: 24px; text-align: center; color: var(--clr-text-muted); font-size: 0.82rem; }
+
+/* ========================================
+   NO RESULTS
+   ======================================== */
+.no-results { text-align: center; padding: 60px 20px; color: var(--clr-text-muted); font-size: 1.05rem; }
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes cardIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 768px) {
+    .navbar { padding: 14px 20px; }
+    .nav-links a { padding: 6px 12px; font-size: 0.84rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .section { padding: 50px 0; }
+    .page-header h1 { font-size: 2rem; }
+}

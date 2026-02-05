@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Dashboard — DriveElite</title>
+    <link rel="stylesheet" href="css/global.css"/>
+    <link rel="stylesheet" href="css/dashboard.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="index.html" class="logo">Drive<span>Elite</span></a>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cars.html">Fleet</a></li>
+        <li><a href="rentals.html">Rentals</a></li>
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+    </ul>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+    <div class="page-header-overlay"></div>
+    <div class="container">
+        <h1>Admin <span>Dashboard</span></h1>
+        <p>Real-time overview of your rental business</p>
+    </div>
+</section>
+
+<!-- DASHBOARD CONTENT -->
+<section class="section">
+    <div class="container">
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+            <div class="kpi-card kpi-total-cars">
+                <div class="kpi-icon">🚘</div>
+                <div class="kpi-info">
+                    <span class="kpi-value" id="totalCars">0</span>
+                    <span class="kpi-label">Total Cars</span>
+                </div>
+            </div>
+            <div class="kpi-card kpi-available">
+                <div class="kpi-icon">✅</div>
+                <div class="kpi-info">
+                    <span class="kpi-value" id="availableCars">0</span>
+                    <span class="kpi-label">Available</span>
+                </div>
+            </div>
+            <div class="kpi-card kpi-rented">
+                <div class="kpi-icon">🔑</div>
+                <div class="kpi-info">
+                    <span class="kpi-value" id="rentedCars">0</span>
+                    <span class="kpi-label">Rented</span>
+                </div>
+            </div>
+            <div class="kpi-card kpi-revenue">
+                <div class="kpi-icon">💰</div>
+                <div class="kpi-info">
+                    <span class="kpi-value" id="dashRevenue">$0</span>
+                    <span class="kpi-label">Total Revenue</span>
+                </div>
+            </div>
+            <div class="kpi-card kpi-customers">
+                <div class="kpi-icon">👤</div>
+                <div class="kpi-info">
+                    <span class="kpi-value" id="totalCustomers">0</span>
+                    <span class="kpi-label">Customers</span>
+                </div>
+            </div>
+            <div class="kpi-card kpi-active">
+                <div class="kpi-icon">📈</div>
+                <div class="kpi-info">
+                    <span class="kpi-value" id="activeRentals">0</span>
+                    <span class="kpi-label">Active Rentals</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Two Column Layout: Cars by Category + Recent Rentals -->
+        <div class="dashboard-grid">
+
+            <!-- Cars by Category -->
+            <div class="dash-card">
+                <h3 class="dash-card-title">🏷️ Cars by Category</h3>
+                <div class="category-list" id="categoryList">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Recent Rentals -->
+            <div class="dash-card">
+                <h3 class="dash-card-title">📋 Recent Rentals</h3>
+                <div class="recent-rentals" id="recentRentals">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Add New Car Form -->
+        <div class="dash-card add-car-card">
+            <h3 class="dash-card-title">➕ Add New Car to Fleet</h3>
+            <div class="add-car-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Make</label>
+                        <input type="text" id="newCarMake" placeholder="Toyota" class="form-input"/>
+                    </div>
+                    <div class="form-group">
+                        <label>Model</label>
+                        <input type="text" id="newCarModel" placeholder="Camry" class="form-input"/>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Year</label>
+                        <input type="number" id="newCarYear" placeholder="2024" class="form-input"/>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="newCarCategory" class="form-input">
+                            <option value="SEDAN">Sedan</option>
+                            <option value="SUV">SUV</option>
+                            <option value="SPORTS">Sports</option>
+                            <option value="COMPACT">Compact</option>
+                            <option value="LUXURY">Luxury</option>
+                            <option value="ELECTRIC">Electric</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Price per Day ($)</label>
+                        <input type="number" id="newCarPrice" placeholder="65.00" step="0.01" class="form-input"/>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <input type="text" id="newCarDesc" placeholder="Brief description..." class="form-input"/>
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="addCarBtn">Add Car</button>
+                <div class="form-msg" id="addCarMsg"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-bottom">
+            <p>&copy; 2026 DriveElite. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

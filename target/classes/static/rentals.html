@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Rentals — DriveElite</title>
+    <link rel="stylesheet" href="css/global.css"/>
+    <link rel="stylesheet" href="css/rentals.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="index.html" class="logo">Drive<span>Elite</span></a>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cars.html">Fleet</a></li>
+        <li><a href="rentals.html" class="active">Rentals</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+    <div class="page-header-overlay"></div>
+    <div class="container">
+        <h1>Rental <span>Management</span></h1>
+        <p>View, complete or cancel your active rentals</p>
+    </div>
+</section>
+
+<!-- RENTALS SECTION -->
+<section class="section">
+    <div class="container">
+
+        <!-- Filters Row -->
+        <div class="rentals-toolbar">
+            <div class="filter-group">
+                <select id="statusFilter" class="filter-select">
+                    <option value="">All Statuses</option>
+                    <option value="ACTIVE">Active</option>
+                    <option value="COMPLETED">Completed</option>
+                    <option value="CANCELLED">Cancelled</option>
+                </select>
+            </div>
+            <input type="text" id="rentalSearch" placeholder="🔍 Search customer or car..." class="search-input"/>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="rental-stats">
+            <div class="rental-stat-card active-stat">
+                <span class="stat-num" id="activeCount">0</span>
+                <span class="stat-lbl">Active</span>
+            </div>
+            <div class="rental-stat-card completed-stat">
+                <span class="stat-num" id="completedCount">0</span>
+                <span class="stat-lbl">Completed</span>
+            </div>
+            <div class="rental-stat-card cancelled-stat">
+                <span class="stat-num" id="cancelledCount">0</span>
+                <span class="stat-lbl">Cancelled</span>
+            </div>
+            <div class="rental-stat-card revenue-stat">
+                <span class="stat-num" id="totalRevenue">$0</span>
+                <span class="stat-lbl">Revenue</span>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrapper">
+            <table class="rentals-table">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Car</th>
+                    <th>Customer</th>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Days</th>
+                    <th>Cost</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="rentalsTableBody">
+                <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="no-results" id="noRentals" style="display:none;">
+            <p>📋 No rentals found matching your criteria.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-bottom">
+            <p>&copy; 2026 DriveElite. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<script src="js/api.js"></script>
+<script src="js/rentals.js"></script>
+</body>
+</html>

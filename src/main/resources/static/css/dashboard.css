@@ -1,0 +1,178 @@
+/* ========================================
+   dashboard.css — Admin Dashboard Styles
+   ======================================== */
+
+/* ===== KPI GRID ===== */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+.kpi-card {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    transition: all var(--transition);
+}
+.kpi-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+
+.kpi-icon {
+    font-size: 2rem;
+    width: 56px; height: 56px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.kpi-total-cars .kpi-icon { background: rgba(96,165,250,0.1); }
+.kpi-total-cars { border-color: rgba(96,165,250,0.15); }
+.kpi-total-cars .kpi-value { color: var(--clr-blue); }
+
+.kpi-available .kpi-icon { background: rgba(52,211,153,0.1); }
+.kpi-available { border-color: rgba(52,211,153,0.15); }
+.kpi-available .kpi-value { color: var(--clr-green); }
+
+.kpi-rented .kpi-icon { background: rgba(245,166,35,0.1); }
+.kpi-rented { border-color: rgba(245,166,35,0.15); }
+.kpi-rented .kpi-value { color: var(--clr-accent2); }
+
+.kpi-revenue .kpi-icon { background: rgba(232,81,58,0.1); }
+.kpi-revenue { border-color: rgba(232,81,58,0.15); }
+.kpi-revenue .kpi-value { color: var(--clr-accent); }
+
+.kpi-customers .kpi-icon { background: rgba(167,139,250,0.1); }
+.kpi-customers { border-color: rgba(167,139,250,0.15); }
+.kpi-customers .kpi-value { color: #a78bfa; }
+
+.kpi-active .kpi-icon { background: rgba(248,113,113,0.1); }
+.kpi-active { border-color: rgba(248,113,113,0.15); }
+.kpi-active .kpi-value { color: var(--clr-red); }
+
+.kpi-value {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+.kpi-label {
+    color: var(--clr-text-muted);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+/* ===== DASHBOARD GRID ===== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+/* Dash Card */
+.dash-card {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    padding: 28px;
+}
+.dash-card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--clr-border);
+    color: var(--clr-text);
+}
+
+/* ===== CATEGORY LIST ===== */
+.category-list { display: flex; flex-direction: column; gap: 12px; }
+
+.category-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.category-item .cat-label {
+    flex: 1;
+    font-size: 0.88rem;
+    color: var(--clr-text);
+    font-weight: 500;
+}
+.category-item .cat-count {
+    font-size: 0.82rem;
+    color: var(--clr-text-muted);
+    font-weight: 600;
+    min-width: 28px;
+    text-align: right;
+}
+.category-item .cat-bar-bg {
+    flex: 1;
+    max-width: 120px;
+    height: 6px;
+    background: var(--clr-border);
+    border-radius: 3px;
+    overflow: hidden;
+}
+.category-item .cat-bar {
+    height: 100%;
+    background: var(--clr-accent);
+    border-radius: 3px;
+    transition: width 0.6s ease;
+}
+
+/* ===== RECENT RENTALS ===== */
+.recent-rental-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--clr-border);
+}
+.recent-rental-item:last-child { border-bottom: none; }
+
+.recent-rental-item .rr-icon {
+    width: 40px; height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--clr-surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+.recent-rental-item .rr-info { flex: 1; }
+.recent-rental-item .rr-info .rr-car { font-size: 0.92rem; font-weight: 600; margin-bottom: 2px; }
+.recent-rental-item .rr-info .rr-customer { font-size: 0.8rem; color: var(--clr-text-muted); }
+.recent-rental-item .rr-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 12px;
+}
+.rr-badge.active { background: rgba(96,165,250,0.12); color: var(--clr-blue); }
+.rr-badge.completed { background: rgba(52,211,153,0.12); color: var(--clr-green); }
+.rr-badge.cancelled { background: rgba(248,113,113,0.12); color: var(--clr-red); }
+
+/* ===== ADD CAR CARD ===== */
+.add-car-card { margin-top: 8px; }
+.add-car-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .dashboard-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+    .add-car-form .form-row { grid-template-columns: 1fr; }
+}
